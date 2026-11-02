@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Home:</b> <a href="https://git.evandro.dev.br/evandro">git.evandro.dev.br/evandro</a>, my self-hosted Gitea. GitHub only carries this copy for reach.
+  <b>Home:</b> <a href="https://git.evandro.dev.br/evandro/vencord-wayland-keybinds">git.evandro.dev.br/evandro/vencord-wayland-keybinds</a>, on my self-hosted Gitea. GitHub only carries this copy for reach.
 </p>
 
 **WaylandKeybinds** is a [Vencord](https://vencord.dev) plugin for the Discord desktop app on Linux. Discord already hands your keybinds to GNOME through the `GlobalShortcuts` portal, but GNOME loses the key release whenever a modifier is let go first, and Discord's mute and deafen only act on the release. The plugin fixes this inside Discord's own **Keybinds** screen: whatever key you choose there becomes global, like Discord on Windows.
@@ -34,7 +34,7 @@ You need a [Vencord source checkout](https://docs.vencord.dev/installing/), beca
 
 ```sh
 cd /path/to/Vencord
-git clone https://github.com/edevbr/vencord-wayland-keybinds.git src/userplugins/waylandKeybinds.discordDesktop
+git clone https://git.evandro.dev.br/evandro/vencord-wayland-keybinds.git src/userplugins/waylandKeybinds.discordDesktop
 pnpm build
 pnpm inject
 ```
