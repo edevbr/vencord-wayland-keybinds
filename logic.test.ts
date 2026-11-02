@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
+import { EN, ES_419, ES_ES, pickCopy, PT } from "./copy";
 import { adjustOptions, createDispatcher, ECHO_MS, FIRST_PROBE_MS, fixPortalState, normalizeTrigger, planRegistration, PROBE_WINDOW_MS } from "./logic";
 
 function recorder() {
@@ -239,5 +240,52 @@ describe("fixPortalState (V(G)=5)", () => {
     });
     test("P5 atalho realmente diferente no sistema → igual", () => {
         assert.equal(fixPortalState(gnome, "CTRL+ALT+F12"), gnome);
+    });
+});
+
+describe("pickCopy (V(G)=4)", () => {
+    test("P1 português → PT", () => {
+        assert.equal(pickCopy("pt-BR"), PT);
+    });
+    test("P2 espanhol da América Latina → ES_419", () => {
+        assert.equal(pickCopy("es-419"), ES_419);
+    });
+    test("P3 espanhol da Espanha → ES_ES", () => {
+        assert.equal(pickCopy("es-ES"), ES_ES);
+    });
+    test("P4 inglês → EN", () => {
+        assert.equal(pickCopy("en-US"), EN);
+    });
+    test("borda: idioma fora dos três → EN", () => {
+        assert.equal(pickCopy("fr"), EN);
+        assert.equal(pickCopy("ja"), EN);
+    });
+    test("borda: idioma vazio → EN", () => {
+        assert.equal(pickCopy(""), EN);
+    });
+    test("borda: maiúsculas e minúsculas não importam", () => {
+        assert.equal(pickCopy("PT-br"), PT);
+        assert.equal(pickCopy("ES-419"), ES_419);
+    });
+});
+
+describe("textos do painel", () => {
+    test("botão citado no passo 2 é o rótulo oficial do Discord em cada idioma", () => {
+        assert.equal(EN.steps[1][1], "Add a Keybind");
+        assert.equal(PT.steps[1][1], "Adicionar atalho");
+        assert.equal(ES_ES.steps[1][1], "Añadir un atajo de teclado");
+        assert.equal(ES_419.steps[1][1], "Añadir un atajo de teclado");
+    });
+    test("as variantes de espanhol usam os nomes de ação de cada região", () => {
+        assert.match(ES_ES.steps[1][2], /Alternar silencio, Alternar ensordecimiento/);
+        assert.match(ES_419.steps[1][2], /Activar o desactivar silencio, Activar o desactivar ensordecer/);
+    });
+    test("plural do status", () => {
+        for (const copy of [EN, PT, ES_ES]) {
+            assert.notEqual(copy.active(0), copy.active(1));
+            assert.notEqual(copy.active(1).replace("1", "2"), copy.active(2));
+        }
+        assert.equal(ES_ES.active(1), "Activo en este sistema · 1 atajo registrado");
+        assert.equal(ES_ES.active(2), "Activo en este sistema · 2 atajos registrados");
     });
 });

@@ -39,14 +39,14 @@ pnpm build
 pnpm inject
 ```
 
-Restart Discord. The plugin is on by default; you can find it as **WaylandKeybinds** in Vencord's plugin list.
+Restart Discord. The plugin is on by default; you can find it as **WaylandKeybinds** in Vencord's plugin list. Its info panel shows whether the fix is active, how many keybinds GNOME has registered, and a button that opens Discord's Keybinds page.
 
 > [!IMPORTANT]
 > Keep the folder name `waylandKeybinds.discordDesktop`. The suffix limits the plugin to the Discord desktop app, the only place where Discord's native keybind module exists.
 
 ## Use
 
-1. Open Discord **User Settings → Keybinds → Add a Keybind**.
+1. Open Discord **User Settings → System → Keybinds** and click **Add a Keybind**.
 2. Pick an action (Toggle Mute, Toggle Deafen, Push to Talk…) and press your combination.
 3. GNOME asks once to allow the shortcut. Click **Add**.
 
