@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">How the fix works</title>
+  <desc id="flow-desc">Time axis of what the plugin does after a press. At 0 the action fires on the press. One second later the plugin re-registers the shortcut, which clears Discord's stuck state, then listens for 300 ms. If a key repeat from GNOME arrives the keys are still held and it re-registers and listens again. If there is silence the keys were released and push-to-talk stops. A real release still stops push-to-talk at once.</desc>
+  <style>
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 4s ease-out infinite; }
+    .listen { animation: listen 4s ease-in-out infinite; }
+    .loop { animation: loop 1.3s linear infinite; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0; } 4% { transform: scale(1); opacity: 0.9; } 30%, 100% { transform: scale(3); opacity: 0; } }
+    @keyframes listen { 0%, 24% { fill-opacity: 0.18; } 32% { fill-opacity: 0.5; } 46%, 100% { fill-opacity: 0.18; } }
+    @keyframes loop { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -13; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <rect width="1200" height="620" rx="24" fill="#0E0F12"/>
+  <rect x="1" y="1" width="1198" height="618" rx="23" fill="none" stroke="#2A2D34" stroke-width="2"/>
+
+  <g id="header">
+    <text x="64" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="40" font-weight="700" fill="#F2EFE9">How the fix works</text>
+    <text x="64" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#C9C6BF">After each press, the plugin checks whether the keys are still held</text>
+  </g>
+
+  <g id="axis">
+    <path d="M110 358 V374" stroke="#3A3E47" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="110" y1="366" x2="620" y2="366" stroke="#3A3E47" stroke-width="2.5"/>
+    <rect class="listen" x="480" y="350" width="99" height="32" rx="5" fill="#7BD88F" fill-opacity="0.18" stroke="#7BD88F" stroke-width="1.5"/>
+    <path d="M480 342 V390" stroke="#7BD88F" stroke-width="5" stroke-linecap="round"/>
+    <circle class="pulse" cx="150" cy="366" r="12" fill="none" stroke="#7BD88F" stroke-width="2" opacity="0"/>
+    <circle cx="150" cy="366" r="12" fill="#7BD88F"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" fill="#C9C6BF">
+      <text x="315" y="350" font-size="20">waits 1 s</text>
+      <text x="150" y="414" font-size="18">0</text>
+      <text x="480" y="414" font-size="18">+1 s</text>
+      <text x="579" y="414" font-size="18">+1.3 s</text>
+    </g>
+  </g>
+
+  <g id="steps" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <g id="step-press">
+      <circle cx="126" cy="254" r="15" fill="none" stroke="#8B9099" stroke-width="1.5"/>
+      <text x="126" y="260.500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#C9C6BF">1</text>
+      <text x="152" y="263" font-size="26" font-weight="700" fill="#F2EFE9">Press</text>
+      <text x="110" y="298" font-size="20" fill="#C9C6BF">the action fires</text>
+      <line x1="150" y1="314" x2="150" y2="346" stroke="#8B9099" stroke-width="1.5" stroke-dasharray="3 5"/>
+    </g>
+    <g id="step-reregister">
+      <circle cx="356" cy="458" r="15" fill="none" stroke="#8B9099" stroke-width="1.5"/>
+      <text x="356" y="464.500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#C9C6BF">2</text>
+      <text x="382" y="467" font-size="26" font-weight="700" fill="#F2EFE9">Re-register</text>
+      <text x="340" y="502" font-size="20" fill="#C9C6BF">clears Discord's stuck state</text>
+    </g>
+    <g id="step-listen">
+      <circle cx="516" cy="254" r="15" fill="none" stroke="#8B9099" stroke-width="1.5"/>
+      <text x="516" y="260.500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#C9C6BF">3</text>
+      <text x="542" y="263" font-size="26" font-weight="700" fill="#F2EFE9">Listen</text>
+      <text x="500" y="298" font-size="20" fill="#C9C6BF">for 300 ms</text>
+    </g>
+  </g>
+
+  <g id="fork" fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M620 366 C 668 366, 644 258, 690 258" stroke="#7BD88F"/>
+    <path d="M620 366 C 668 366, 644 474, 690 474" stroke="#C9C6BF"/>
+    <path d="M688 250 L700 258 L688 266 Z" fill="#7BD88F" stroke="#7BD88F" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M688 466 L700 474 L688 482 Z" fill="#C9C6BF" stroke="#C9C6BF" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="620" cy="366" r="5" fill="#0E0F12" stroke="#C9C6BF" stroke-width="2.5"/>
+  </g>
+
+  <g id="loop" fill="none" stroke="#7BD88F" stroke-width="2.5" stroke-linecap="round">
+    <path class="loop" d="M760 200 V178 Q760 164 746 164 H494 Q480 164 480 178 V322" stroke-dasharray="6 7"/>
+    <path d="M472 322 L480 334 L488 322 Z" fill="#7BD88F" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+
+  <g id="outcome-held" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <rect x="700" y="200" width="436" height="116" rx="16" fill="#7BD88F" fill-opacity="0.07" stroke="#7BD88F" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="729" y1="239" x2="757" y2="239" stroke="#7BD88F" stroke-width="22" stroke-dasharray="3 6"/>
+    <text x="774" y="247" font-size="24" font-weight="700" fill="#F2EFE9">Key repeat arrives</text>
+    <text x="728" y="288" font-size="20" fill="#C9C6BF">still held, so it checks again</text>
+  </g>
+
+  <g id="outcome-released" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <rect x="700" y="416" width="436" height="116" rx="16" fill="#14161B" stroke="#8B9099" stroke-opacity="0.7" stroke-width="1.5"/>
+    <line x1="728" y1="455" x2="756" y2="455" stroke="#C9C6BF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+    <text x="774" y="463" font-size="24" font-weight="700" fill="#F2EFE9">Silence</text>
+    <text x="728" y="504" font-size="20" fill="#C9C6BF">released, so push-to-talk stops</text>
+  </g>
+
+  <text x="64" y="578" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="20" fill="#C9C6BF">A real release still stops push-to-talk at once.</text>
+</svg>

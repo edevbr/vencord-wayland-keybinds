@@ -1,41 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">WaylandKeybinds</title>
-  <desc id="desc">Vencord plugin that keeps Discord's global mute, deafen and push-to-talk shortcuts working on GNOME Wayland. Keycaps Ctrl + Shift + F10; a GNOME lane shows a press, key repeats and a release that never arrives; a Discord lane shows the mute toggled in 11 ms.</desc>
-  <rect width="1200" height="360" rx="24" fill="#0E0F12"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">WaylandKeybinds</title>
+  <desc id="hero-desc">Vencord plugin for GNOME Wayland: Discord global mute, deafen and push-to-talk that keep working when the key release is lost. Keycaps Ctrl, Shift and F10, with F10 still pressed after the modifiers were let go; a signal lane with a press, key repeats and a release that is lost; a muted microphone labelled mute toggles on the press.</desc>
+  <style>
+    .cap-mods { animation: capMods 8s linear infinite; }
+    .cap-main { animation: capMain 8s linear infinite; }
+    .lit-mods { animation: litMods 8s linear infinite; }
+    .lit-main { animation: litMain 8s linear infinite; }
+    .lbl-mods { animation: lblMods 8s linear infinite; }
+    .lbl-main { animation: lblMain 8s linear infinite; }
+    .pulse, .lost, .cover { transform-box: fill-box; }
+    .pulse { transform-origin: center; animation: pulse 8s ease-out infinite; }
+    .lost { transform-origin: center; animation: lost 8s ease-in-out infinite; }
+    .cover { transform-origin: right center; animation: cover 8s linear infinite; }
+    .slash { animation: slash 16s linear infinite; }
+    .late { animation: late 8s linear infinite; }
+    @keyframes capMods { 0%, 50% { transform: translateY(-6px); } 52%, 90% { transform: translateY(0); } 92%, 100% { transform: translateY(-6px); } }
+    @keyframes capMain { 0%, 8% { transform: translateY(0); } 10%, 50% { transform: translateY(-6px); } 52%, 100% { transform: translateY(0); } }
+    @keyframes litMods { 0%, 50% { opacity: 0; } 52%, 90% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    @keyframes litMain { 0%, 8% { opacity: 1; } 10%, 50% { opacity: 0; } 52%, 100% { opacity: 1; } }
+    @keyframes lblMods { 0%, 50% { fill: #F2EFE9; } 52%, 90% { fill: #7BD88F; } 92%, 100% { fill: #F2EFE9; } }
+    @keyframes lblMain { 0%, 8% { fill: #7BD88F; } 10%, 50% { fill: #F2EFE9; } 52%, 100% { fill: #7BD88F; } }
+    @keyframes pulse { 0%, 52% { transform: scale(1); opacity: 0; } 53% { transform: scale(1); opacity: 0.9; } 66% { transform: scale(3.2); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+    @keyframes lost { 0%, 9% { transform: scale(1); } 13% { transform: scale(1.35); } 20%, 100% { transform: scale(1); } }
+    @keyframes cover { 0%, 49% { transform: scaleX(0); opacity: 1; } 50%, 53% { transform: scaleX(1); opacity: 1; } 90%, 100% { transform: scaleX(0); opacity: 1; } }
+    @keyframes slash { 0%, 26% { opacity: 1; } 27.5%, 76% { opacity: 0; } 77.5%, 100% { opacity: 1; } }
+    @keyframes late { 0%, 49% { opacity: 1; } 50%, 93% { opacity: 0; } 98%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="hero-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#31353E"/>
+      <stop offset="1" stop-color="#23262D"/>
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="1064" cy="122" r="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7BD88F" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#7BD88F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hero-stage">
+      <rect x="700" y="44" width="448" height="352" rx="20"/>
+    </clipPath>
+  </defs>
 
-  <g id="title-block">
-    <text x="64" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2" fill="#8B9099">VENCORD PLUGIN · GNOME WAYLAND</text>
-    <text x="61" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="64" font-weight="700" fill="#F2EFE9">WaylandKeybinds</text>
-    <text x="64" y="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="27" fill="#C9C6BF">Global mute, deafen and push-to-talk</text>
-    <text x="64" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="27" fill="#C9C6BF">that keep working when GNOME</text>
-    <text x="64" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="27" fill="#C9C6BF">drops the key release.</text>
-    <text x="64" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">renderer-only · no new dependencies · GPL-3.0</text>
+  <rect width="1200" height="440" rx="24" fill="#0E0F12"/>
+  <rect x="1" y="1" width="1198" height="438" rx="23" fill="none" stroke="#2A2D34" stroke-width="2"/>
+
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <text x="64" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2.5" fill="#C9C6BF">VENCORD PLUGIN FOR GNOME WAYLAND</text>
+    <text x="61" y="162" font-size="62" font-weight="700" fill="#F2EFE9">WaylandKeybinds</text>
+    <text x="64" y="218" font-size="26" fill="#C9C6BF">Discord global mute, deafen and push-to-talk</text>
+    <text x="64" y="254" font-size="26" fill="#C9C6BF">that <tspan font-weight="700" fill="#F2EFE9">keep working</tspan> on GNOME Wayland</text>
+    <text x="64" y="290" font-size="26" fill="#C9C6BF">when the key release is lost.</text>
   </g>
 
-  <line x1="676" y1="56" x2="676" y2="304" stroke="#2A2D34" stroke-width="2"/>
-
-  <g id="keycaps">
-    <g transform="translate(716 58)"><rect width="104" height="62" rx="12" fill="#1C1E24" stroke="#3A3E47" stroke-width="2"/><rect x="6" y="5" width="92" height="44" rx="9" fill="#272A32"/><text x="52.0" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">Ctrl</text></g>
-    <text x="838" y="96" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#8B9099">+</text>
-    <g transform="translate(856 58)"><rect width="116" height="62" rx="12" fill="#1C1E24" stroke="#3A3E47" stroke-width="2"/><rect x="6" y="5" width="104" height="44" rx="9" fill="#272A32"/><text x="58.0" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">Shift</text></g>
-    <text x="990" y="96" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#8B9099">+</text>
-    <g transform="translate(1008 58)"><rect width="92" height="62" rx="12" fill="#1C1E24" stroke="#3A3E47" stroke-width="2"/><rect x="6" y="5" width="80" height="44" rx="9" fill="#272A32"/><text x="46.0" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">F10</text></g>
+  <g id="chips" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#C9C6BF" text-anchor="middle">
+    <rect x="64" y="332" width="180" height="40" rx="20" fill="#16181D" stroke="#3A3E47" stroke-width="1.5"/>
+    <text x="154" y="358">no native code</text>
+    <rect x="256" y="332" width="238" height="40" rx="20" fill="#16181D" stroke="#3A3E47" stroke-width="1.5"/>
+    <text x="375" y="358">no new dependencies</text>
+    <rect x="506" y="332" width="110" height="40" rx="20" fill="#16181D" stroke="#3A3E47" stroke-width="1.5"/>
+    <text x="561" y="358">GPL-3.0</text>
   </g>
 
-  <g id="gnome-lane">
-    <text x="716" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="1" fill="#8B9099">GNOME</text>
-    <line x1="716" y1="196" x2="1136" y2="196" stroke="#2A2D34" stroke-width="2"/>
-    <circle cx="740" cy="196" r="8" fill="#7BD88F"/>
-    <line x1="800" y1="188" x2="800" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="810" y1="188" x2="810" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="820" y1="188" x2="820" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="830" y1="188" x2="830" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="840" y1="188" x2="840" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="850" y1="188" x2="850" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="860" y1="188" x2="860" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="870" y1="188" x2="870" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="880" y1="188" x2="880" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="890" y1="188" x2="890" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="900" y1="188" x2="900" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="910" y1="188" x2="910" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="920" y1="188" x2="920" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="930" y1="188" x2="930" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="940" y1="188" x2="940" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="950" y1="188" x2="950" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="960" y1="188" x2="960" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="970" y1="188" x2="970" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="980" y1="188" x2="980" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="990" y1="188" x2="990" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="1000" y1="188" x2="1000" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="1010" y1="188" x2="1010" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="1020" y1="188" x2="1020" y2="204" stroke="#8B9099" stroke-width="2"/><line x1="1030" y1="188" x2="1030" y2="204" stroke="#8B9099" stroke-width="2"/>
-    <path d="M1060 186 L1080 206 M1080 186 L1060 206" stroke="#FF7A6B" stroke-width="3" stroke-linecap="round"/>
-    <text x="1136" y="232" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FF7A6B">release never arrives</text>
-  </g>
+  <g id="stage">
+    <rect x="700" y="44" width="448" height="352" rx="20" fill="#121419" stroke="#23262D" stroke-width="2"/>
+    <rect class="lit-main" x="700" y="44" width="448" height="190" fill="url(#hero-glow)" clip-path="url(#hero-stage)"/>
 
-  <line x1="740" y1="206" x2="740" y2="268" stroke="#3A3E47" stroke-width="2" stroke-dasharray="4 5"/>
+    <g id="keycaps" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="26" font-weight="600" text-anchor="middle">
+      <g transform="translate(728 76)">
+        <rect width="112" height="92" rx="16" fill="#0B0C0F" stroke="#3A3E47" stroke-width="2"/>
+        <g class="cap-mods" transform="translate(0 -6)">
+          <rect x="8" y="12" width="96" height="64" rx="11" fill="url(#hero-cap)" stroke="#474C57" stroke-width="1.5"/>
+          <rect class="lit-mods" x="8" y="12" width="96" height="64" rx="11" fill="#7BD88F" fill-opacity="0.12" stroke="#7BD88F" stroke-width="2.5" opacity="0"/>
+          <text class="lbl-mods" x="56" y="53" fill="#F2EFE9">Ctrl</text>
+        </g>
+      </g>
+      <g transform="translate(860 76)">
+        <rect width="128" height="92" rx="16" fill="#0B0C0F" stroke="#3A3E47" stroke-width="2"/>
+        <g class="cap-mods" transform="translate(0 -6)">
+          <rect x="8" y="12" width="112" height="64" rx="11" fill="url(#hero-cap)" stroke="#474C57" stroke-width="1.5"/>
+          <rect class="lit-mods" x="8" y="12" width="112" height="64" rx="11" fill="#7BD88F" fill-opacity="0.12" stroke="#7BD88F" stroke-width="2.5" opacity="0"/>
+          <text class="lbl-mods" x="64" y="53" fill="#F2EFE9">Shift</text>
+        </g>
+      </g>
+      <g transform="translate(1008 76)">
+        <rect width="112" height="92" rx="16" fill="#0B0C0F" stroke="#3A3E47" stroke-width="2"/>
+        <g class="cap-main">
+          <rect x="8" y="12" width="96" height="64" rx="11" fill="url(#hero-cap)" stroke="#474C57" stroke-width="1.5"/>
+          <rect class="lit-main" x="8" y="12" width="96" height="64" rx="11" fill="#7BD88F" fill-opacity="0.12" stroke="#7BD88F" stroke-width="2.5"/>
+          <text class="lbl-main" x="56" y="53" fill="#7BD88F">F10</text>
+        </g>
+      </g>
+    </g>
 
-  <g id="discord-lane">
-    <text x="760" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="1" fill="#8B9099">DISCORD + PLUGIN</text>
-    <circle cx="740" cy="290" r="8" fill="#7BD88F"/>
-    <text x="760" y="297" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#7BD88F">mute toggled · 11 ms</text>
+    <g id="signal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">
+      <text x="728" y="222" fill="#7BD88F">press</text>
+      <text x="910" y="222" text-anchor="middle" fill="#8B9099">key repeat</text>
+      <text class="late" x="1120" y="222" text-anchor="end" fill="#FF7A6B">release lost</text>
+      <line x1="777" y1="250" x2="1047" y2="250" stroke="#8B9099" stroke-width="18" stroke-dasharray="2 8"/>
+      <rect class="cover" x="770" y="238" width="284" height="24" fill="#121419" opacity="0" transform="scale(0 1)"/>
+      <line x1="728" y1="250" x2="1076" y2="250" stroke="#3A3E47" stroke-width="2"/>
+      <circle class="pulse" cx="738" cy="250" r="9" fill="none" stroke="#7BD88F" stroke-width="2" opacity="0"/>
+      <circle cx="738" cy="250" r="9" fill="#7BD88F"/>
+      <g class="late">
+        <g class="lost">
+          <circle cx="1094" cy="250" r="15" fill="#121419" stroke="#FF7A6B" stroke-width="2.5" stroke-dasharray="5 4.4"/>
+          <path d="M1088 244 L1100 256 M1100 244 L1088 256" stroke="#FF7A6B" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <g id="result">
+      <rect x="728" y="296" width="392" height="62" rx="31" fill="#7BD88F" fill-opacity="0.08" stroke="#7BD88F" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="760" cy="327" r="22" fill="#7BD88F" fill-opacity="0.16"/>
+      <g transform="translate(743.2 310.2) scale(1.4)" fill="none" stroke="#7BD88F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10.5 V11 A7 7 0 0 0 19 11 V10.5"/>
+        <path d="M12 18 V22 M8 22 H16"/>
+        <g class="slash">
+          <path d="M3.5 3.5 L20.5 20.5" stroke="#18241E" stroke-width="5.2"/>
+          <path d="M3.5 3.5 L20.5 20.5"/>
+        </g>
+      </g>
+      <text x="794" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#7BD88F">mute toggles on the press</text>
+    </g>
   </g>
 </svg>

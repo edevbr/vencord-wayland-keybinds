@@ -1,44 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="ptitle pdesc">
-  <title id="ptitle">What one key press looks like on GNOME</title>
-  <desc id="pdesc">Timeline of one Ctrl+Shift+F10 hold where Ctrl+Shift are let go first. GNOME sends a press, then key repeats every 30 ms after 500 ms, and never a release. Discord alone acts on the release, so the toggle never fires and its next press is ignored. With WaylandKeybinds the mute toggles on the press; every 300 ms the plugin re-registers the shortcut and listens for repeats, and silence means the key was released.</desc>
-  <rect width="1200" height="580" rx="24" fill="#0E0F12"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="668" viewBox="0 0 1200 668" role="img" aria-labelledby="proof-title proof-desc">
+  <title id="proof-title">What one key press looks like on GNOME</title>
+  <desc id="proof-desc">Timeline of one Ctrl+Shift+F10 hold on GNOME 50 where Ctrl+Shift are let go first, at 1.8 s. GNOME sends a press, then after 500 ms a key repeat every 30 ms, and no release. Discord alone waits for the release, so it never toggles and the next press is ignored. Discord with WaylandKeybinds toggles the mute on the press; from 1 s on the plugin re-registers the shortcut and listens for 300 ms at a time, and at 2.2 s silence means the keys were released.</desc>
+  <style>
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 4s ease-out infinite; }
+    .win { animation: win 4s ease-in-out infinite; }
+    .w2 { animation-delay: 0.3s; }
+    .w3 { animation-delay: 0.6s; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0; } 4% { transform: scale(1); opacity: 0.9; } 30%, 100% { transform: scale(3); opacity: 0; } }
+    @keyframes win { 0%, 24% { fill-opacity: 0.18; } 30% { fill-opacity: 0.5; } 44%, 100% { fill-opacity: 0.18; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
 
-  <text x="64" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="40" font-weight="700" fill="#F2EFE9">What one key press looks like on GNOME</text>
-  <text x="64" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">Ctrl+Shift+F10 held · Ctrl+Shift let go first · GNOME 50 key repeat: 500 ms, then every 30 ms</text>
+  <rect width="1200" height="668" rx="24" fill="#0E0F12"/>
+  <rect x="1" y="1" width="1198" height="666" rx="23" fill="none" stroke="#2A2D34" stroke-width="2"/>
 
-  <line x1="934" y1="156" x2="934" y2="500" stroke="#FF7A6B" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"/>
-  <text x="934" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FF7A6B">keys let go</text>
+  <g id="header">
+    <text x="64" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="40" font-weight="700" fill="#F2EFE9">What one key press looks like on GNOME</text>
+    <text x="64" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#C9C6BF">One hold of Ctrl+Shift+F10 on GNOME 50, with Ctrl+Shift let go first</text>
+  </g>
+
+  <g id="lanes">
+    <rect x="40" y="220" width="1120" height="104" rx="16" fill="#14161B"/>
+    <rect x="40" y="336" width="1120" height="104" rx="16" fill="#14161B"/>
+    <rect x="40" y="452" width="1120" height="124" rx="16" fill="#7BD88F" fill-opacity="0.07" stroke="#7BD88F" stroke-opacity="0.5" stroke-width="1.5"/>
+  </g>
+
+  <g id="hold" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="356" y="164" width="594" height="36" rx="8" fill="#1C1E24" stroke="#3A3E47" stroke-width="1.5"/>
+    <text x="372" y="189" font-size="18" fill="#C9C6BF">Ctrl+Shift+F10 held</text>
+    <line x1="950" y1="156" x2="950" y2="604" stroke="#FF7A6B" stroke-width="2" stroke-dasharray="5 6" opacity="0.75"/>
+    <text x="966" y="189" font-size="20" fill="#FF7A6B">keys let go</text>
+  </g>
 
   <g id="lane-gnome">
-    <text x="64" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" fill="#F2EFE9">GNOME sends</text><text x="64" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">press, repeats</text>
-    <line x1="340" y1="230" x2="1136" y2="230" stroke="#2A2D34" stroke-width="2"/>
-    <circle cx="340" cy="230" r="9" fill="#7BD88F"/>
-    <line x1="505" y1="220" x2="505" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="515" y1="220" x2="515" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="525" y1="220" x2="525" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="535" y1="220" x2="535" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="545" y1="220" x2="545" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="554" y1="220" x2="554" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="564" y1="220" x2="564" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="574" y1="220" x2="574" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="584" y1="220" x2="584" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="594" y1="220" x2="594" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="604" y1="220" x2="604" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="614" y1="220" x2="614" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="624" y1="220" x2="624" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="634" y1="220" x2="634" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="644" y1="220" x2="644" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="654" y1="220" x2="654" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="663" y1="220" x2="663" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="673" y1="220" x2="673" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="683" y1="220" x2="683" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="693" y1="220" x2="693" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="703" y1="220" x2="703" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="713" y1="220" x2="713" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="723" y1="220" x2="723" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="733" y1="220" x2="733" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="743" y1="220" x2="743" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="752" y1="220" x2="752" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="762" y1="220" x2="762" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="772" y1="220" x2="772" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="782" y1="220" x2="782" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="792" y1="220" x2="792" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="802" y1="220" x2="802" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="812" y1="220" x2="812" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="822" y1="220" x2="822" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="832" y1="220" x2="832" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="842" y1="220" x2="842" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="852" y1="220" x2="852" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="861" y1="220" x2="861" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="871" y1="220" x2="871" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="881" y1="220" x2="881" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="891" y1="220" x2="891" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="901" y1="220" x2="901" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="911" y1="220" x2="911" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="921" y1="220" x2="921" y2="240" stroke="#8B9099" stroke-width="2"/><line x1="931" y1="220" x2="931" y2="240" stroke="#8B9099" stroke-width="2"/>
-    <path d="M1006 220 L1026 240 M1026 220 L1006 240" stroke="#FF7A6B" stroke-width="3" stroke-linecap="round"/>
-    <text x="1136" y="270" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FF7A6B">no release</text>
+    <text x="64" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">GNOME sends</text>
+    <text x="64" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">press, then repeats</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">
+      <text x="346" y="250" fill="#7BD88F">press</text>
+      <text x="521" y="250" fill="#C9C6BF">a repeat every 30 ms</text>
+      <path d="M358 300 V306 H519 V300" fill="none" stroke="#8B9099" stroke-width="1.5"/>
+      <rect x="402" y="296" width="74" height="22" fill="#14161B"/>
+      <text x="439" y="313" text-anchor="middle" fill="#C9C6BF">500 ms</text>
+    </g>
+    <line x1="356" y1="272" x2="950" y2="272" stroke="#3A3E47" stroke-width="2"/>
+    <line x1="521" y1="272" x2="947" y2="272" stroke="#8B9099" stroke-width="22" stroke-dasharray="2 7.9"/>
+    <circle cx="356" cy="272" r="10" fill="#7BD88F"/>
+    <circle cx="950" cy="272" r="15" fill="#14161B" stroke="#FF7A6B" stroke-width="2.5" stroke-dasharray="5 4.4"/>
+    <path d="M944 266 L956 278 M956 266 L944 278" stroke="#FF7A6B" stroke-width="3" stroke-linecap="round"/>
+    <text x="978" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#FF7A6B">no release</text>
   </g>
-
-  <line x1="64" y1="300" x2="1136" y2="300" stroke="#2A2D34" stroke-width="1"/>
 
   <g id="lane-discord">
-    <text x="64" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" fill="#F2EFE9">Discord alone</text><text x="64" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">acts on release</text>
-    <circle cx="340" cy="338" r="8" fill="none" stroke="#8B9099" stroke-width="2"/>
-    <text x="364" y="345" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#FF7A6B">toggle waits for the release: never fires</text>
-    <text x="364" y="375" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#FF7A6B">and the next press is ignored</text>
+    <text x="64" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">Discord alone</text>
+    <text x="64" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">acts on the release</text>
+    <line x1="372" y1="388" x2="930" y2="388" stroke="#8B9099" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle cx="356" cy="388" r="9" fill="#14161B" stroke="#8B9099" stroke-width="2.5"/>
+    <path d="M942 380 L958 396 M958 380 L942 396" stroke="#FF7A6B" stroke-width="3.5" stroke-linecap="round"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="376" y="372" font-size="18" fill="#C9C6BF">waits for the release</text>
+      <text x="376" y="420" font-size="20" font-weight="700" fill="#FF7A6B">never toggles, and the next press is ignored</text>
+    </g>
   </g>
-
-  <line x1="64" y1="400" x2="1136" y2="400" stroke="#2A2D34" stroke-width="1"/>
 
   <g id="lane-plugin">
-    <text x="64" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#F2EFE9">+ WaylandKeybinds</text><text x="64" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">acts on press</text>
-    <circle cx="340" cy="430" r="9" fill="#7BD88F"/>
-    <text x="362" y="437" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#7BD88F">toggled</text>
-    <rect x="664" y="424" width="12" height="12" rx="2" fill="none" stroke="#7BD88F" stroke-width="2"/><rect x="763" y="424" width="12" height="12" rx="2" fill="none" stroke="#7BD88F" stroke-width="2"/><rect x="862" y="424" width="12" height="12" rx="2" fill="none" stroke="#7BD88F" stroke-width="2"/><rect x="961" y="424" width="12" height="12" rx="2" fill="none" stroke="#7BD88F" stroke-width="2"/>
-    <text x="664" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">re-arms every 300 ms</text>
-    <line x1="1066" y1="420" x2="1066" y2="440" stroke="#7BD88F" stroke-width="3" stroke-linecap="round"/>
-    <text x="1136" y="472" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#7BD88F">silence = released</text>
+    <text x="64" y="494" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="600" fill="#F2EFE9">Discord with</text>
+    <text x="64" y="522" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#7BD88F">WaylandKeybinds</text>
+    <text x="64" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">acts on the press</text>
+    <line x1="356" y1="514" x2="1082" y2="514" stroke="#3A3E47" stroke-width="2"/>
+    <g stroke="#7BD88F" stroke-width="1.5" fill="#7BD88F" fill-opacity="0.18">
+      <rect class="win" x="686" y="498" width="99" height="32" rx="5"/>
+      <rect class="win w2" x="785" y="498" width="99" height="32" rx="5"/>
+      <rect class="win w3" x="884" y="498" width="99" height="32" rx="5"/>
+      <rect x="983" y="498" width="99" height="32" rx="5" fill="#0E0F12" fill-opacity="1" stroke-dasharray="5 5"/>
+    </g>
+    <path d="M686 492 V536 M785 492 V536 M884 492 V536 M983 492 V536" stroke="#7BD88F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1082 490 V538" stroke="#7BD88F" stroke-width="5" stroke-linecap="round"/>
+    <circle class="pulse" cx="356" cy="514" r="10" fill="none" stroke="#7BD88F" stroke-width="2" opacity="0"/>
+    <circle cx="356" cy="514" r="10" fill="#7BD88F"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="346" y="490" font-size="20" font-weight="700" fill="#7BD88F">mute toggled</text>
+      <text x="936" y="480" text-anchor="end" font-size="18" fill="#C9C6BF">re-register, listen 300 ms</text>
+      <text x="686" y="560" font-size="18" fill="#C9C6BF">still held</text>
+      <text x="1032.5" y="520" text-anchor="middle" font-size="18" fill="#C9C6BF">silence</text>
+      <text x="1136" y="562" text-anchor="end" font-size="20" font-weight="700" fill="#7BD88F">released</text>
+    </g>
   </g>
 
-  <line x1="340" y1="511" x2="1136" y2="511" stroke="#2A2D34" stroke-width="2"/>
-  <line x1="340" y1="506" x2="340" y2="516" stroke="#8B9099" stroke-width="2"/><text x="340" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">0</text><line x1="505" y1="506" x2="505" y2="516" stroke="#8B9099" stroke-width="2"/><text x="505" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">0.5 s</text><line x1="670" y1="506" x2="670" y2="516" stroke="#8B9099" stroke-width="2"/><text x="670" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">1 s</text><line x1="934" y1="506" x2="934" y2="516" stroke="#8B9099" stroke-width="2"/><text x="934" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">1.8 s</text><line x1="1066" y1="506" x2="1066" y2="516" stroke="#8B9099" stroke-width="2"/><text x="1066" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B9099">2.2 s</text>
+  <g id="axis" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#C9C6BF" text-anchor="middle">
+    <line x1="356" y1="604" x2="1136" y2="604" stroke="#3A3E47" stroke-width="2"/>
+    <path d="M356 598 V610 M521 598 V610 M686 598 V610 M950 598 V610 M1082 598 V610" stroke="#8B9099" stroke-width="2"/>
+    <text x="356" y="636">0</text>
+    <text x="521" y="636">0.5 s</text>
+    <text x="686" y="636">1 s</text>
+    <text x="950" y="636">1.8 s</text>
+    <text x="1082" y="636">2.2 s</text>
+  </g>
 </svg>
